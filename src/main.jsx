@@ -23,7 +23,7 @@ const projects = [
     desc: "AI assistant that helps students with career guidance, skills, projects and personalized roadmaps.",
     tags: ["React", "Node.js", "MongoDB", "AI"],
     icon: "AI",
-    link: "AI Career Copilot · Streamlit (https://career-copilot-3qyubervnjef4tpicgqfji.streamlit.app/)",
+    link: "https://career-copilot-3qyubervnjef4tpicgqfji.streamlit.app/",
     github: "#"
   },
   {
