@@ -31,7 +31,7 @@ const projects = [
     desc: "MERN stack application to track income, expenses and manage personal finances.",
     tags: ["React", "Node.js", "MongoDB", "Express"],
     icon: "MERN",
-    link: "#contact",
+    link: "https://fintrack-two-hazel.vercel.app/",
     github: "#"
   }
 ];
