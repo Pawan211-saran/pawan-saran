@@ -251,7 +251,7 @@ function App() {
 </button>
             </form>
             <div className="contact-info">
-              <a href="mailto:your-email@example.com"><Mail/> your-email@example.com</a>
+              <a href="mailto:pawansaran211@gmail.com"><Mail/> pawansaran211@gmail.com</a>
               <a href="https://linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> linkedin.com/in/pawan-saran</a>
               <a href="https://github.com/" target="_blank" rel="noreferrer"><Github/> github.com/pawansaran</a>
             </div>
