@@ -3,11 +3,9 @@ import React from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDownToLine, ArrowRight, BrainCircuit, Code2, Database,
-  Github, ImagePlus, Instagram, Link2, Linkedin, Mail, Menu, Monitor,
-  Send, Server, Sparkles, Terminal, Trash2, Upload, Wrench, X, Zap
+  Github, Instagram, Linkedin, Mail, Menu, Monitor,
+  Send, Server, Sparkles, Terminal, Wrench, X, Zap
 } from "lucide-react";
-
-const STORAGE_KEY = "portfolio_project_images_v1";
 
 const projects = [
   {
@@ -50,26 +48,6 @@ const skills = [
 export default function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [state, handleSubmit] = useForm("myegbdne");
-  const [customImages, setCustomImages] = React.useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const updateProjectImage = (title, nextImage) => {
-    setCustomImages((prev) => {
-      const updated = { ...prev, [title]: nextImage };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignore storage quota errors so in-memory preview still updates
-      }
-      return updated;
-    });
-  };
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -189,19 +167,9 @@ export default function App() {
             <a href="#contact">View All Projects <ArrowRight size={17} /></a>
           </div>
           <div className="project-grid">
-            {projects.map((p) => {
-              const resolvedImage = Object.prototype.hasOwnProperty.call(customImages, p.title)
-                ? customImages[p.title]
-                : p.image;
-              return (
-                <ProjectCard
-                  key={p.title}
-                  project={p}
-                  image={resolvedImage}
-                  onImageChange={(nextImage) => updateProjectImage(p.title, nextImage)}
-                />
-              );
-            })}
+            {projects.map((p) => (
+              <ProjectCard key={p.title} project={p} />
+            ))}
           </div>
         </section>
 
@@ -283,44 +251,14 @@ export default function App() {
   );
 }
 
-function ProjectCard({ project, image, onImageChange }) {
-  const [editing, setEditing] = React.useState(false);
-  const [urlInput, setUrlInput] = React.useState(image || "");
+function ProjectCard({ project }) {
   const [imgError, setImgError] = React.useState(false);
-  const fileInputRef = React.useRef(null);
 
   React.useEffect(() => {
     setImgError(false);
-    if (!image?.startsWith("data:")) {
-      setUrlInput(image || "");
-    } else {
-      setUrlInput("");
-    }
-  }, [image]);
+  }, [project.image]);
 
-  const handleFileSelect = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        onImageChange(reader.result);
-        setEditing(false);
-      }
-    };
-    reader.readAsDataURL(file);
-    e.target.value = "";
-  };
-
-  const handleUrlApply = (e) => {
-    e.preventDefault();
-    const trimmed = urlInput.trim();
-    if (!trimmed) return;
-    onImageChange(trimmed);
-    setEditing(false);
-  };
-
-  const hasValidImage = Boolean(image) && !imgError;
+  const hasValidImage = Boolean(project.image) && !imgError;
 
   return (
     <motion.article className="project-card" whileHover={{ y: -8 }}>
@@ -328,7 +266,7 @@ function ProjectCard({ project, image, onImageChange }) {
         <div className="preview-window">
           {hasValidImage ? (
             <img
-              src={image}
+              src={project.image}
               alt={`${project.title} preview`}
               className="project-image"
               onError={() => setImgError(true)}
@@ -340,63 +278,6 @@ function ProjectCard({ project, image, onImageChange }) {
                 <div className="preview-icon"><Sparkles size={24}/></div>
                 <b>{project.title}</b>
                 <div className="preview-lines"><span/><span/><span/></div>
-              </div>
-            </div>
-          )}
-
-          <button
-            type="button"
-            className="project-image-btn"
-            onClick={() => setEditing((v) => !v)}
-            title={hasValidImage ? "Change project image" : "Add project image"}
-            aria-label={hasValidImage ? "Change project image" : "Add project image"}
-          >
-            {editing ? <X size={14} /> : <ImagePlus size={14} />}
-          </button>
-
-          {editing && (
-            <div className="project-image-editor">
-              <form className="project-url-form" onSubmit={handleUrlApply}>
-                <input
-                  type="text"
-                  className="project-image-input"
-                  value={urlInput}
-                  onChange={(e) => setUrlInput(e.target.value)}
-                  placeholder="Paste image URL or /path.png"
-                />
-                <button type="submit" className="project-editor-btn primary">
-                  <Link2 size={13} /> Save
-                </button>
-              </form>
-
-              <div className="project-image-actions">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="sr-only-input"
-                  onChange={handleFileSelect}
-                />
-                <button
-                  type="button"
-                  className="project-editor-btn"
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <Upload size={13} /> Upload Image
-                </button>
-                {image && (
-                  <button
-                    type="button"
-                    className="project-editor-btn danger"
-                    onClick={() => {
-                      onImageChange("");
-                      setUrlInput("");
-                      setEditing(false);
-                    }}
-                  >
-                    <Trash2 size={13} /> Remove
-                  </button>
-                )}
               </div>
             </div>
           )}
