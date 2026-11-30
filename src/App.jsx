@@ -14,7 +14,7 @@ const projects = [
     tags: ["React.js", "JavaScript", "Supabase"],
     icon: "AI",
     image: "/assets/aistudio/project_1_8ea6396b.jpeg",
-    link: "#https://sehatro.vercel.app",
+    link: "https://sehatro.vercel.app",
     github: "https://github.com/Pawan211-saran/AI-Attendance-System"
   },
   {
